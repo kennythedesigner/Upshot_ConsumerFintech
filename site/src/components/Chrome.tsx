@@ -10,7 +10,7 @@ import { CONTACT_EMAIL } from '../lib/contact';
  * the calculator button) are Claude's reading of the footer — flagged.
  */
 const CALCULATOR_URL = 'https://app.upshotpm.app';
-const CASE_STUDY_URL = 'https://kenthedesigner.com/work/ux-roi';
+const CASE_STUDY_URL = 'https://kennedicosma.com/work/ux-roi';
 
 
 export type PageId = 'home' | 'method' | 'privacy' | 'terms';
@@ -56,6 +56,7 @@ function TopBar({ page }: { page: PageId }) {
       </div>
       {open && (
         <nav className="menu" id="site-menu" aria-label="Site">
+          <a className="menu-link" href="/" aria-current={page === 'home' ? 'page' : undefined}>Home</a>
           <a className="menu-link" href="/method.html">Method</a>
           <a className="menu-link" href="/privacy.html">Privacy</a>
           <a className="menu-link" href="/terms.html">Terms</a>
@@ -78,6 +79,7 @@ function Footer() {
         </a>
       </div>
       <ul className="footer-links">
+        <li><a className="text-link" href="/">Home</a></li>
         <li><a className="text-link" href="/method.html">Method</a></li>
         <li><a className="text-link" href="/privacy.html">Privacy</a></li>
         <li><a className="text-link" href="/terms.html">Terms</a></li>
