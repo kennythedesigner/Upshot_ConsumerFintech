@@ -240,10 +240,17 @@ ul {
   color: var(--ink-secondary);
 }
 
+/* The inlined lockup (Brand.tsx), not text. Height is set so the letterforms
+   read at about the 19px the old text wordmark did; the rest of the box is
+   the dot sitting above them. */
 .wordmark {
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -0.01em;
+  display: block;
+  height: 30px;
+  width: auto;
+  /* The dot sits in the top quarter of the box, so centring the box leaves the
+     letterforms riding ~4px low against the text beside them. Lift by the
+     difference between the box centre and the letters' own centre. */
+  transform: translateY(-4px);
 }
 
 .brand-sep {

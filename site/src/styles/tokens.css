@@ -24,6 +24,8 @@
   --ink-secondary: #56544e;
   --ink-muted: #86837a;
   --accent: #00605a;
+  /* Logo only. The dot in the lockup; never a UI accent. */
+  --accent-mark: #00938a;
   --accent-hover: #00504b;
   --accent-subtle: #e4f2ed;
   --on-accent: #fcfcfb;
@@ -56,6 +58,7 @@
   --ink-secondary: #b3afa5;
   --ink-muted: #8b8880;
   --accent: #4fc9b8;
+  --accent-mark: #00938a;
   --accent-hover: #6ad2c3;
   --accent-subtle: #1f2e2a;
   --on-accent: #1a1a19;

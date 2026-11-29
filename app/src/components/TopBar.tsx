@@ -1,5 +1,6 @@
 /** Brand, the screens you can move between, and the theme switch (D65). */
 import { ThemeSwitch } from './ThemeSwitch';
+import { Brand } from './Brand';
 
 export type NavItem = 'dashboard' | 'compare';
 
@@ -15,7 +16,7 @@ export function TopBar({ current }: { current: NavItem | null }) {
   return (
     <header className="topbar">
       <a className="brand" href={SITE_URL} aria-label="Upshot, UX ROI calculator. Go to the Upshot home page.">
-        <span className="wordmark">upshot</span>
+        <Brand className="wordmark" decorative />
         <span className="brand-sep" aria-hidden="true" />
         <span className="brand-desc">UX ROI calculator</span>
       </a>

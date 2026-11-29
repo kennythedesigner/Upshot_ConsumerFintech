@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ThemeSwitch } from './ThemeSwitch';
+import { Brand } from './Brand';
 import { CONTACT_EMAIL } from '../lib/contact';
 
 /**
@@ -21,7 +22,7 @@ function TopBar({ page }: { page: PageId }) {
     <header className="topbar">
       <div className="topbar-row">
         <a className="brand" href="/" aria-label="Upshot, UX ROI calculator. Go to the home page.">
-          <span className="wordmark">upshot</span>
+          <Brand className="wordmark" decorative />
           <span className="brand-sep" aria-hidden="true" />
           <span className="brand-desc">UX ROI calculator</span>
         </a>
