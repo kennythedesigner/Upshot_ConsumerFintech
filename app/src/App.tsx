@@ -29,6 +29,7 @@ import {
   type SortKey,
 } from './lib/session';
 import { CompareScreen } from './screens/CompareScreen';
+import { WelcomeScreen } from './screens/WelcomeScreen';
 import { InitiativeScreen } from './screens/InitiativeScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 
@@ -51,6 +52,7 @@ function seeded(): Session {
     colors: {},
     compare: { a: a.id, b: b.id },
     sort: 'added',
+    seenWelcome: false,
   });
 }
 
@@ -78,7 +80,11 @@ function boot() {
   if (!isHorizon(session.doc.portfolio.horizon_months)) {
     session.doc.portfolio.horizon_months = DEFAULT_HORIZON as HorizonMonths;
   }
-  const opened = open(parseHash(window.location.hash), session);
+  // D52: a first visit opens on Welcome. Only when the address bar names no
+  // screen — a link straight to #compare or #edit-… is honoured as sent.
+  const asked = window.location.hash.replace(/^#/, '');
+  const route = asked === '' && !session.seenWelcome ? ({ screen: 'welcome' } as Route) : parseHash(window.location.hash);
+  const opened = open(route, session);
   return { session, opened };
 }
 
@@ -314,7 +320,18 @@ export default function App() {
         </p>
       )}
 
-      {route.screen === 'compare' ? (
+      {route.screen === 'welcome' ? (
+        <WelcomeScreen
+          onStart={() => {
+            setSession((x) => ({ ...x, seenWelcome: true }));
+            show({ screen: 'onboarding' }, true);
+          }}
+          onSkip={() => {
+            setSession((x) => ({ ...x, seenWelcome: true }));
+            show(HOME, true);
+          }}
+        />
+      ) : route.screen === 'compare' ? (
         <CompareScreen
           initiatives={session.doc.initiatives}
           colors={session.colors}

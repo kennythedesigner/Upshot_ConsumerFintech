@@ -2223,3 +2223,112 @@ ul {
 :root[data-theme='dark'] .range-row.is-active .range-band {
   opacity: 0.75;
 }
+
+/* ---------------------------------------------------------------------------
+   Welcome (D52)
+   One narrow column, generous leading, no boxes — the page is read once and
+   then left behind, so it carries no chrome of its own.
+   --------------------------------------------------------------------------- */
+
+.welcome {
+  padding: var(--space-7) var(--page-x) var(--space-7);
+}
+
+.welcome-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.welcome-mark {
+  display: block;
+  height: 44px;
+  width: auto;
+  color: var(--ink);
+  margin-bottom: var(--space-6);
+}
+
+.welcome-title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+}
+
+.welcome-lede {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--ink-secondary);
+  margin: 0 0 var(--space-7);
+  max-width: 36rem;
+}
+
+.welcome-steps {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-7);
+}
+
+.welcome-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink-secondary);
+  max-width: 38rem;
+}
+
+.welcome-steps strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A counter, not a status: ink-muted, never the accent. */
+.welcome-step-n {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--ink-muted);
+  border-top: 2px solid var(--rule);
+  padding-top: var(--space-2);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.welcome-note {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-muted);
+  margin: 0;
+  max-width: 34rem;
+}
+
+@media (max-width: 640px) {
+  .welcome {
+    padding-top: var(--space-6);
+  }
+
+  .welcome-title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .welcome-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

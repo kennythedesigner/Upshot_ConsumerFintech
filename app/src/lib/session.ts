@@ -25,6 +25,18 @@ export interface Session {
   colors: ColorMap;
   compare: ComparePair;
   sort: SortKey;
+  /**
+   * Whether this tab has been past the Welcome screen (D52). It can't be
+   * "has no initiatives", because a first visit is seeded with the worked
+   * example and so is never empty.
+   *
+   * Kept per-tab like everything else here, which means a brand new tab shows
+   * Welcome again. That is a fair reading of "session", and the screen has a
+   * one-click way straight to the calculator, so the cost of being wrong is
+   * small. Moving it to localStorage would outlast the session and would need
+   * a line on the Privacy page.
+   */
+  seenWelcome: boolean;
 }
 
 /**
@@ -76,6 +88,7 @@ export function loadSession(): Session | null {
         b: typeof compare.b === 'string' ? compare.b : null,
       },
       sort: (SORT_KEYS as readonly unknown[]).includes(parsed.sort) ? (parsed.sort as SortKey) : 'added',
+      seenWelcome: parsed.seenWelcome === true,
     });
   } catch {
     return null;

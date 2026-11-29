@@ -172,7 +172,14 @@ describe('the compared pair', () => {
   const base = () => {
     const d = createPortfolio();
     const [a, b] = workedPair(d.portfolio.id);
-    return { doc: { ...d, initiatives: [a, b] }, exampleIds: [], colors: {}, compare: { a: null, b: null }, sort: 'added' as const };
+    return {
+      doc: { ...d, initiatives: [a, b] },
+      exampleIds: [],
+      colors: {},
+      compare: { a: null, b: null },
+      sort: 'added' as const,
+      seenWelcome: true,
+    };
   };
 
   it('defaults to the first two, in list order', () => {
