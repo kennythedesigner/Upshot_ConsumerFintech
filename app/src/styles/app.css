@@ -2507,3 +2507,67 @@ ul {
     gap: var(--space-4);
   }
 }
+
+/* Your data (D62). No red: the one red exception is the invalid-email state,
+   and red here would be a judgement about a choice the PM is free to make. */
+
+.data-detail {
+  margin: var(--space-4) 0 var(--space-5);
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-secondary);
+  max-width: 38rem;
+}
+
+.data-detail strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.your-data > .text-button {
+  margin-bottom: var(--space-5);
+}
+
+.your-data > .button {
+  display: block;
+  margin-top: var(--space-5);
+}
+
+.data-confirm {
+  margin-top: var(--space-5);
+  border-left: 2px solid var(--ink-muted);
+  padding-left: var(--space-4);
+  max-width: 38rem;
+}
+
+.data-confirm-h {
+  margin: 0 0 var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.data-confirm-note {
+  margin: 0 0 var(--space-4);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-secondary);
+}
+
+.data-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.data-done,
+.data-error {
+  margin: var(--space-4) 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink);
+  max-width: 38rem;
+}

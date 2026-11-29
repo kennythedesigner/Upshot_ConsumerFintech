@@ -5,7 +5,13 @@
  * sentence to show. D52c: a failed save is a failed save — there is no local
  * fallback and nothing is retried behind the PM's back.
  */
-import { ensureVisitor, loadOnboarding, saveOnboarding, type OnboardingData } from '@data';
+import {
+  deleteMyData,
+  ensureVisitor,
+  loadOnboarding,
+  saveOnboarding,
+  type OnboardingData,
+} from '@data';
 import type { Goal } from '@engine';
 import { TURNSTILE_SITE_KEY, getClient } from './supabase';
 
@@ -94,4 +100,30 @@ export async function save(input: {
     sort_order: n,
   }));
   return { kind: 'ok', goals, portfolioId: result.value.portfolioId };
+}
+
+/**
+ * Delete this visitor's saved portfolio and goals (D62), then drop the local
+ * session so the browser isn't left holding a token for data that is gone.
+ *
+ * The sign-out is deliberate and comes second: if the delete fails, the PM
+ * keeps their session and can try again. Signing out first would strand them.
+ */
+export async function deleteEverything(): Promise<SaveOutcome> {
+  const client = getClient();
+  if (!client) return { kind: 'unconfigured' };
+
+  const visitor = await ensureVisitor(client, { captchaToken: await captchaToken() });
+  if (!visitor.ok) return { kind: 'error', message: visitor.error.message };
+
+  const gone = await deleteMyData(client);
+  if (!gone.ok) return { kind: 'error', message: gone.error.message };
+
+  try {
+    await client.auth.signOut();
+  } catch {
+    // The rows are already gone, which is what was promised. A stale token in
+    // this browser is the sweep's problem, not something to report as failure.
+  }
+  return { kind: 'ok', goals: [] };
 }

@@ -31,7 +31,12 @@ import {
 import { CompareScreen } from './screens/CompareScreen';
 import { WelcomeScreen } from './screens/WelcomeScreen';
 import { OnboardingScreen, type OnboardingDraft, type SaveState } from './screens/OnboardingScreen';
-import { load as loadOnboardingData, save as saveOnboardingData } from './lib/onboarding';
+import {
+  deleteEverything,
+  load as loadOnboardingData,
+  save as saveOnboardingData,
+} from './lib/onboarding';
+import { YourData, type DeleteState } from './components/YourData';
 import { InitiativeScreen } from './screens/InitiativeScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 
@@ -112,6 +117,7 @@ export default function App() {
   const [obDraft, setObDraft] = useState<OnboardingDraft>({ businessGoal: '', goals: [] });
   const [obState, setObState] = useState<SaveState>({ kind: 'idle' });
   const obLoaded = useRef(false);
+  const [delState, setDelState] = useState<DeleteState>({ kind: 'idle' });
 
   const horizon = session.doc.portfolio.horizon_months;
   const dirty = draft !== null && fingerprint(draft) !== baseline;
@@ -171,6 +177,32 @@ export default function App() {
             id: out.portfolioId ?? x.doc.portfolio.id,
             business_goal: obDraft.businessGoal.trim() || null,
           },
+        },
+      }));
+    });
+  };
+
+  /**
+   * Delete everything saved (D62). No undo, so the screen has already asked.
+   * The session's goals go too: leaving them on screen after the server has
+   * forgotten them would be a lie, and initiatives tagged with a goal that no
+   * longer exists simply fall into the "No goal" group.
+   */
+  const deleteMine = () => {
+    setDelState({ kind: 'deleting' });
+    void deleteEverything().then((out) => {
+      if (out.kind === 'unconfigured') return setDelState({ kind: 'idle' });
+      if (out.kind === 'error') return setDelState({ kind: 'error', message: out.message ?? '' });
+      setDelState({ kind: 'done' });
+      setObDraft({ businessGoal: '', goals: [] });
+      setObState({ kind: 'idle' });
+      setSession((x) => ({
+        ...x,
+        doc: {
+          ...x.doc,
+          goals: [],
+          portfolio: { ...x.doc.portfolio, business_goal: null },
+          initiatives: x.doc.initiatives.map((i) => ({ ...i, goal_id: null })),
         },
       }));
     });
@@ -400,7 +432,15 @@ export default function App() {
           state={obState}
           savedGoals={session.doc.goals}
           onDone={() => show(HOME, true)}
-        />
+        >
+          <YourData
+            state={delState}
+            configured={obState.kind !== 'unconfigured'}
+            onAsk={() => setDelState({ kind: 'confirming' })}
+            onCancel={() => setDelState({ kind: 'idle' })}
+            onConfirm={deleteMine}
+          />
+        </OnboardingScreen>
       ) : route.screen === 'welcome' ? (
         <WelcomeScreen
           onStart={() => {

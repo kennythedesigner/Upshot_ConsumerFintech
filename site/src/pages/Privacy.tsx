@@ -13,30 +13,46 @@
  */
 import { withContactLink } from '../lib/contact';
 
+/*
+ * Rewritten 2026-11-29 when Onboarding shipped. Until then the calculator
+ * saved nothing and this page said so; that is no longer true, and a privacy
+ * page that overstates what is kept private is worse than none.
+ *
+ * What changed: the business goal and goal list now persist, there is an
+ * anonymous id behind them, there is a 90-day window, and deletion is a
+ * control in the app rather than an email to Kennedi.
+ */
 const SECTIONS: Array<{ h: string; body: string[] }> = [
   {
     h: 'Saved',
     body: [
-      'Nothing from the calculator — Upshot has no accounts, and doesn’t keep your work between visits. The one thing it stores is your email address, if you choose to give it. See Email below.',
+      'Three things, and only if you offer them. Your business goal and the goal names you set up in the calculator. Your email address, if you sign up for notes. And an anonymous id, which is how the calculator recognises you on a later visit — it is not an account, and it carries no name or email.',
     ],
   },
   {
     h: 'Not saved',
-    body: ['Your initiatives and results. They stay in your browser tab and clear when you close it.'],
+    body: [
+      'The work itself. Your initiatives, the numbers you put in them, and every result Upshot calculates stay in your browser tab and clear when you close it. They are never sent anywhere.',
+    ],
   },
   {
     h: 'Where',
     body: [
-      'Supabase, in Canada (Central). That’s where an email address goes if you give one. Nothing from the calculator is stored there today.',
+      'Supabase, in Canada (Central). Your setup and your email address are held in separate places, with nothing linking one to the other.',
     ],
   },
   {
     h: 'How long',
-    body: ['Your email address stays until you ask to be removed. Nothing from the calculator is kept at all.'],
+    body: [
+      'Your setup is deleted 90 days after you last saved it, automatically, along with the anonymous id behind it. Your email address stays until you ask to be removed.',
+    ],
   },
   {
     h: 'Delete now',
-    body: ['Email me and I’ll remove your address: kennedicosma22@outlook.com. Clearing your browser clears everything else Upshot holds.'],
+    body: [
+      'Your setup: open the calculator, go to Setup, and use "Delete my saved data" at the bottom. It goes immediately and there is no undo.',
+      'Your email address: email me and I\u2019ll remove it \u2014 kennedicosma22@outlook.com.',
+    ],
   },
   {
     h: 'Email',
@@ -52,7 +68,7 @@ const SECTIONS: Array<{ h: string; body: string[] }> = [
   },
   {
     h: 'Analytics and contact',
-    body: ['Analytics: none. Upshot doesn’t measure your visit, so there is no cookie banner.', 'Contact: kennedicosma22@outlook.com.'],
+    body: ['Analytics: none. Upshot doesn\u2019t measure your visit, so there is no cookie banner.', 'Contact: kennedicosma22@outlook.com.'],
   },
 ];
 

@@ -143,3 +143,27 @@ export async function saveOnboarding(
     return fail(classifyError(e));
   }
 }
+
+/**
+ * Delete everything this visitor has saved (D62).
+ *
+ * delete_my_data() is deliberately NOT security definer: it runs as the caller
+ * and deletes `where owner_id = auth.uid()`, so RLS and the function agree on
+ * whose rows these are. Goals cascade from the portfolio row, so one call
+ * clears the lot.
+ *
+ * It does NOT remove the anonymous auth user — a client can't, and the nightly
+ * sweep handles that. So the honest promise to a PM is that their saved data
+ * is gone, not that every trace of the session is.
+ *
+ * There is no undo (D62). The screen must confirm before calling this.
+ */
+export async function deleteMyData(client: SupabaseClient): Promise<Result<null>> {
+  try {
+    const { error } = await client.rpc('delete_my_data');
+    if (error) return fail(classifyError(error));
+    return { ok: true, value: null };
+  } catch (e) {
+    return fail(classifyError(e));
+  }
+}
