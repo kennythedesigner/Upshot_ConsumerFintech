@@ -27,7 +27,7 @@ const SECTIONS: Array<{ h: string; body: string }> = [
     body:
       'Upshot is provided as-is, with no warranty of any kind. It may change or go offline at any time without notice. To the extent the law allows, Kennedi Cosma is not liable for any loss arising from your use of it.',
   },
-  { h: 'Contact', body: 'Questions about these terms: hello@detroitdesignfoundry.com.' },
+  { h: 'Contact', body: 'Questions about these terms: kennedicosma22@outlook.com.' },
 ];
 
 export function Terms() {

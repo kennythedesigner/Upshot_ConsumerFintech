@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
  * can ask to come off the signup list. So it is a link everywhere it appears,
  * not just text to retype.
  */
-export const CONTACT_EMAIL = 'hello@detroitdesignfoundry.com';
+export const CONTACT_EMAIL = 'kennedicosma22@outlook.com';
 
 /**
  * Renders a line of copy, turning the contact address into a mailto link.
