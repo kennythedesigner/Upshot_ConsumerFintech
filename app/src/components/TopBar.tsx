@@ -3,10 +3,18 @@ import { ThemeSwitch } from './ThemeSwitch';
 
 export type NavItem = 'dashboard' | 'compare';
 
+/**
+ * The wordmark leaves the app for the marketing site, the way a logo
+ * usually behaves (Kennedi's call, 2026-11-29). The dashboard is still
+ * one click away in the nav, so nothing is lost by giving the brand its
+ * conventional job.
+ */
+const SITE_URL = 'https://upshotpm.app';
+
 export function TopBar({ current }: { current: NavItem | null }) {
   return (
     <header className="topbar">
-      <a className="brand" href="#dashboard" aria-label="Upshot, UX ROI calculator. Go to the dashboard.">
+      <a className="brand" href={SITE_URL} aria-label="Upshot, UX ROI calculator. Go to the Upshot home page.">
         <span className="wordmark">upshot</span>
         <span className="brand-sep" aria-hidden="true" />
         <span className="brand-desc">UX ROI calculator</span>
