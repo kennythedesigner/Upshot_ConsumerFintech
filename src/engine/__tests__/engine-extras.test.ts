@@ -160,6 +160,17 @@ describe('portfolio totals (D45, D44)', () => {
     ]);
   });
 
+  it('puts an initiative tagged with a goal that no longer exists under "No goal" (D60.10)', () => {
+    // Reachable since the delete control shipped: deleting the saved setup
+    // clears doc.goals, and any initiative still carrying a goal_id would
+    // otherwise vanish from the subtotals entirely.
+    const { d, a } = doc();
+    a.goal_id = 'ffffffff-ffff-4fff-8fff-ffffffffffff';
+    const p = calculatePortfolio({ ...d, goals: [] });
+    expect(p.byGoal.map((g) => [g.goalName, g.count])).toEqual([['No goal', 2]]);
+    expect(p.byGoal[0]!.expectedImpact).toBeCloseTo(p.totals.expectedImpact);
+  });
+
   it('warns about double counting but keeps both initiatives', () => {
     const { d } = doc();
     const p = calculatePortfolio(d);

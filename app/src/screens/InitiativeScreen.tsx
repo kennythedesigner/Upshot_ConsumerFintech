@@ -8,6 +8,7 @@ import {
   createInitiative,
   type BucketKind,
   type HorizonMonths,
+  type Goal,
   type Initiative,
   type ValueBucket,
 } from '@engine';
@@ -30,6 +31,7 @@ const reducedMotion = (): boolean => window.matchMedia?.('(prefers-reduced-motio
 
 interface InitiativeScreenProps {
   draft: Initiative;
+  goals: Goal[];
   isNew: boolean;
   dirty: boolean;
   horizon: HorizonMonths;
@@ -41,6 +43,7 @@ interface InitiativeScreenProps {
 
 export function InitiativeScreen({
   draft,
+  goals,
   isNew,
   dirty,
   horizon,
@@ -137,6 +140,7 @@ export function InitiativeScreen({
           <InitiativeForm
             key={draft.id}
             initiative={draft}
+            goals={goals}
             open={open}
             onToggle={(id) => setOpen((o) => ({ ...o, [id]: !o[id] }))}
             onUpdate={update}

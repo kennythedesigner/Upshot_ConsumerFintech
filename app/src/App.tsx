@@ -480,6 +480,7 @@ export default function App() {
       ) : (
         <InitiativeScreen
           draft={draft}
+          goals={session.doc.goals}
           isNew={route.screen === 'new'}
           dirty={dirty}
           horizon={horizon}

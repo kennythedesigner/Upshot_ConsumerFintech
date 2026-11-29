@@ -138,7 +138,7 @@ export function DashboardScreen({
 
   const showsExample = doc.initiatives.some((i) => exampleIds.includes(i.id));
   const count = doc.initiatives.length;
-  const { totals, mustDo, overlap } = portfolio;
+  const { totals, mustDo, overlap, byGoal } = portfolio;
   const counted = portfolio.counted.length;
   const notCounted = portfolio.notCounted.map((id) => nameOf(byId.get(id)!));
 
@@ -306,6 +306,75 @@ export function DashboardScreen({
             </p>
           </div>
         </section>
+
+        {/* Goal subtotals (D45, last piece). Only worth a section once the
+            portfolio actually splits: with one group the numbers would just
+            repeat the tiles above. D60.10 puts untagged initiatives in a
+            "No goal" row rather than dropping them. */}
+        {byGoal.length > 1 && (
+          <section className="goal-totals" aria-labelledby="goal-totals-title">
+            <div className="section-head">
+              <h2 className="section-heading" id="goal-totals-title">
+                By goal
+              </h2>
+              <p className="section-sub">
+                The same totals, split by the goal each initiative carries. Base cases, over{' '}
+                {horizon} months.
+              </p>
+            </div>
+
+            <table className="initiative-table goal-table">
+              <caption className="visually-hidden">
+                Expected impact, confidence-weighted impact, total cost and ROI for each goal.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Goal</th>
+                  <th scope="col" className="num">
+                    Expected impact
+                  </th>
+                  <th scope="col" className="num">
+                    Confidence-weighted
+                  </th>
+                  <th scope="col" className="num">
+                    Total cost
+                  </th>
+                  <th scope="col" className="num">
+                    ROI
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {byGoal.map((g) => (
+                  <tr key={g.goalId ?? 'no-goal'}>
+                    <th scope="row">{g.goalName}</th>
+                    <td className="num">
+                      <Figure value={g.expectedImpact} format={money} />
+                    </td>
+                    <td className="num">
+                      <Figure value={g.confidenceWeightedImpact} format={money} />
+                    </td>
+                    <td className="num">
+                      <Figure value={g.totalCost} format={money} />
+                    </td>
+                    <td className="num">
+                      {g.roiPct === null ? (
+                        <span className="cell-note">—</span>
+                      ) : (
+                        <Figure value={g.roiPct} format={percent} />
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <p className="panel-text">
+              A goal with no cost has no ROI to show. Subtotals add to the portfolio totals above;
+              they are not a ranking, and a larger group is not a better one.
+            </p>
+          </section>
+        )}
 
         {mapData.length > 0 && (
           <section className="map-section" aria-label="Impact and delivery complexity">

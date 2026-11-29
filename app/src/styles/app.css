@@ -2571,3 +2571,13 @@ ul {
   color: var(--ink);
   max-width: 38rem;
 }
+
+/* Goal subtotals (D45). Same table treatment as the initiative list, so the
+   two read as one surface rather than two components. */
+.goal-totals {
+  padding: 0 var(--page-x) var(--space-6);
+}
+
+.goal-table {
+  margin-bottom: var(--space-4);
+}

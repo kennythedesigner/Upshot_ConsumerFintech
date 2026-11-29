@@ -23,6 +23,7 @@ import {
   type BucketKind,
   type ConsumerMoment,
   type EvidenceType,
+  type Goal,
   type Initiative,
   type ValueBucket,
 } from '@engine';
@@ -101,13 +102,22 @@ const validateMonths = (v: number) =>
 
 interface InitiativeFormProps {
   initiative: Initiative;
+  /** The portfolio's goal list (D33), set in Onboarding. Empty until it is. */
+  goals: Goal[];
   open: Record<GroupId, boolean>;
   onToggle: (id: GroupId) => void;
   onUpdate: (patch: Partial<Initiative>) => void;
   onUpdateBucket: (kind: BucketKind, patch: Partial<ValueBucket>) => void;
 }
 
-export function InitiativeForm({ initiative: i, open, onToggle, onUpdate, onUpdateBucket }: InitiativeFormProps) {
+export function InitiativeForm({
+  initiative: i,
+  goals,
+  open,
+  onToggle,
+  onUpdate,
+  onUpdateBucket,
+}: InitiativeFormProps) {
   const summary = summaries(i);
   const timingSet = i.run_cost_per_month !== 0 || i.months_until_live !== 0;
   const [timingOpen, setTimingOpen] = useState(timingSet);
@@ -301,15 +311,22 @@ export function InitiativeForm({ initiative: i, open, onToggle, onUpdate, onUpda
               helper="Shown beside the figures, never part of the math."
             />
           </div>
+          {/* D32/D33: one goal per initiative, picked from the portfolio's
+              list. Stays disabled until that list exists, because a picker
+              with nothing in it is worse than a disabled one that says why. */}
           <SelectField
             id="f-goal"
             label="Goal"
-            placeholder="No goals yet"
-            value=""
-            onChange={() => {}}
-            options={[]}
-            disabled
-            helper="You'll add goals during onboarding. They tag initiatives on the dashboard."
+            placeholder={goals.length === 0 ? 'No goals yet' : 'No goal'}
+            value={i.goal_id ?? ''}
+            onChange={(goal_id) => onUpdate({ goal_id: goal_id === '' ? null : goal_id })}
+            options={goals.map((g) => ({ value: g.id, label: g.name }))}
+            disabled={goals.length === 0}
+            helper={
+              goals.length === 0
+                ? 'Add goals in Setup and they will appear here. They group initiatives on the dashboard.'
+                : 'Optional. The dashboard subtotals by goal; untagged initiatives group under "No goal".'
+            }
           />
           <CheckboxGroup
             idBase="f-pressure"
