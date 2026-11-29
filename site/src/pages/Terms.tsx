@@ -2,9 +2,12 @@
  * Terms. Copy deck rev 2, applied 2026-11-20.
  *
  * The four sections used to restate their own headings; these are real
- * sentences now. They are plain-English drafts written by Claude, who is not
- * a lawyer — the page stays marked a draft until someone qualified reads it,
- * and the liability sentence is the one most worth a second opinion.
+ * sentences now. Kennedi read and accepted them on 2026-11-29, so the
+ * "Draft, to be reviewed" label is gone.
+ *
+ * They are still plain-English drafts written by Claude, who is not a lawyer.
+ * Nobody with legal training has read them, and the liability sentence in
+ * "Provided as-is" is the one that would most repay a second opinion.
  */
 import { withContactLink } from '../lib/contact';
 
@@ -33,7 +36,6 @@ export function Terms() {
       <section className="hero hero--page">
         <p className="kicker">Last updated December 1, 2026</p>
         <h1 className="display">Terms</h1>
-        <p className="kicker">Draft, to be reviewed</p>
       </section>
       {SECTIONS.map((s) => (
         <section className="section legal-section" key={s.h} aria-label={s.h}>

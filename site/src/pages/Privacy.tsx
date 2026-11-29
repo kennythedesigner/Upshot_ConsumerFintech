@@ -5,9 +5,11 @@
  * ships. So the calculator stores nothing on a server — but a signup address
  * does, now that the form is wired (D52a), and these sections say both.
  *
- * Removal is by email until the in-app delete control is built, which makes
- * the contact address a launch blocker, not a nicety. It is still a
- * placeholder below.
+ * Removal is by email until the in-app delete control is built, so the
+ * contact address does real work here — it is the only route someone has.
+ *
+ * Kennedi read and accepted this page on 2026-11-29; the "Draft, to be
+ * reviewed" label is gone.
  */
 import { withContactLink } from '../lib/contact';
 
@@ -60,7 +62,6 @@ export function Privacy() {
       <section className="hero hero--page">
         <p className="kicker">Last updated December 1, 2026</p>
         <h1 className="display">Privacy</h1>
-        <p className="kicker">Draft, to be reviewed</p>
       </section>
       {SECTIONS.map((s) => (
         <section className="section legal-section" key={s.h} aria-label={s.h}>
