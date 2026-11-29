@@ -1,4 +1,5 @@
 import { calculateInitiative, calculatePortfolio, createInitiative, createPortfolio, type HorizonMonths } from '@engine';
+import { laterDuplicates } from '../../screens/OnboardingScreen';
 import { describe, expect, it } from 'vitest';
 import { workedExample, workedExampleB, workedPair } from '../example';
 import { formatForInput, money, parseNumberInput, percent, signedMoney } from '../numbers';
@@ -248,5 +249,33 @@ describe('the dashboard', () => {
     expect(order('roi')).toEqual([a!.name, b!.name, blank.name]); // 292% vs 105%
     expect(order('spread')).toEqual([a!.name, b!.name, blank.name]); // 4,280 vs 307 pts
     expect(order('priority')).toEqual([a!.name, b!.name, blank.name]); // 2.35 vs 0.61
+  });
+});
+
+describe('Onboarding goal list (D59)', () => {
+  it('flags the later row, not the original, so it is clear which to remove', () => {
+    const flagged = laterDuplicates([
+      { id: 'a', name: 'Trust' },
+      { id: 'b', name: 'trust' },
+      { id: 'c', name: 'Growth' },
+    ]);
+    expect([...flagged]).toEqual(['b']);
+  });
+
+  it('ignores capitals and surrounding space, the way the database does', () => {
+    const flagged = laterDuplicates([
+      { id: 'a', name: '  Trust ' },
+      { id: 'b', name: 'TRUST' },
+    ]);
+    expect([...flagged]).toEqual(['b']);
+  });
+
+  it('never flags blank rows, which are simply dropped on save', () => {
+    const flagged = laterDuplicates([
+      { id: 'a', name: '' },
+      { id: 'b', name: '   ' },
+      { id: 'c', name: '' },
+    ]);
+    expect(flagged.size).toBe(0);
   });
 });

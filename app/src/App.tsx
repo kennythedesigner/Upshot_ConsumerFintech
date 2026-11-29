@@ -30,6 +30,8 @@ import {
 } from './lib/session';
 import { CompareScreen } from './screens/CompareScreen';
 import { WelcomeScreen } from './screens/WelcomeScreen';
+import { OnboardingScreen, type OnboardingDraft, type SaveState } from './screens/OnboardingScreen';
+import { load as loadOnboardingData, save as saveOnboardingData } from './lib/onboarding';
 import { InitiativeScreen } from './screens/InitiativeScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 
@@ -105,6 +107,11 @@ export default function App() {
   const [storageOk, setStorageOk] = useState(true);
   // Figures count toward new values only when the horizon moved (design system, Motion).
   const [horizonMoved, setHorizonMoved] = useState(false);
+  // Onboarding's own draft and save state (D52b). Separate from the session:
+  // the goal list only becomes the session's once Supabase has accepted it.
+  const [obDraft, setObDraft] = useState<OnboardingDraft>({ businessGoal: '', goals: [] });
+  const [obState, setObState] = useState<SaveState>({ kind: 'idle' });
+  const obLoaded = useRef(false);
 
   const horizon = session.doc.portfolio.horizon_months;
   const dirty = draft !== null && fingerprint(draft) !== baseline;
@@ -113,6 +120,61 @@ export default function App() {
   useEffect(() => {
     setStorageOk(saveSession(session));
   }, [session]);
+
+  /**
+   * First time Onboarding is opened, ask Supabase what this visitor saved
+   * before (D58) and fill the form with it. Once per visit: re-fetching on
+   * every return would overwrite typing that hasn't been saved yet.
+   */
+  useEffect(() => {
+    if (route.screen !== 'onboarding' || obLoaded.current) return;
+    obLoaded.current = true;
+    setObState({ kind: 'loading' });
+    void loadOnboardingData().then((out) => {
+      if (out.kind === 'unconfigured') return setObState({ kind: 'unconfigured' });
+      if (out.kind === 'error') return setObState({ kind: 'error', message: out.message ?? '' });
+      setObState({ kind: 'idle' });
+      if (out.data) {
+        setObDraft({
+          businessGoal: out.data.businessGoal ?? '',
+          goals: out.data.goals.map((g) => ({ id: g.id, name: g.name })),
+        });
+        setSession((x) => ({
+          ...x,
+          doc: {
+            ...x.doc,
+            goals: out.data!.goals,
+            portfolio: { ...x.doc.portfolio, business_goal: out.data!.businessGoal },
+          },
+        }));
+      }
+    });
+  }, [route.screen]);
+
+  /** Submit Onboarding. The session takes the goals only once Supabase has them. */
+  const saveOnboarding = () => {
+    setObState({ kind: 'saving' });
+    void saveOnboardingData(obDraft).then((out) => {
+      if (out.kind === 'unconfigured') return setObState({ kind: 'unconfigured' });
+      if (out.kind === 'error') {
+        return setObState({ kind: 'error', message: out.message ?? '', problems: out.problems });
+      }
+      setObState({ kind: 'saved' });
+      setObDraft((d) => ({ ...d, goals: (out.goals ?? []).map((g) => ({ id: g.id, name: g.name })) }));
+      setSession((x) => ({
+        ...x,
+        doc: {
+          ...x.doc,
+          goals: out.goals ?? [],
+          portfolio: {
+            ...x.doc.portfolio,
+            id: out.portfolioId ?? x.doc.portfolio.id,
+            business_goal: obDraft.businessGoal.trim() || null,
+          },
+        },
+      }));
+    });
+  };
 
   /** Show a route. Moves the address bar only when asked; a link click has already moved it. */
   const show = (to: Route, push: boolean) => {
@@ -284,7 +346,17 @@ export default function App() {
         </a>
       )}
 
-      <TopBar current={route.screen === 'dashboard' ? 'dashboard' : route.screen === 'compare' ? 'compare' : null} />
+      <TopBar
+        current={
+          route.screen === 'dashboard'
+            ? 'dashboard'
+            : route.screen === 'compare'
+              ? 'compare'
+              : route.screen === 'onboarding'
+                ? 'onboarding'
+                : null
+        }
+      />
 
       {pending && (
         <section className="leave-banner" aria-labelledby="leave-title">
@@ -320,7 +392,16 @@ export default function App() {
         </p>
       )}
 
-      {route.screen === 'welcome' ? (
+      {route.screen === 'onboarding' ? (
+        <OnboardingScreen
+          draft={obDraft}
+          onChange={setObDraft}
+          onSave={saveOnboarding}
+          state={obState}
+          savedGoals={session.doc.goals}
+          onDone={() => show(HOME, true)}
+        />
+      ) : route.screen === 'welcome' ? (
         <WelcomeScreen
           onStart={() => {
             setSession((x) => ({ ...x, seenWelcome: true }));

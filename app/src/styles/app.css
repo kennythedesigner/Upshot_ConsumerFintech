@@ -2332,3 +2332,178 @@ ul {
     gap: var(--space-4);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Onboarding (D52b)
+   Same narrow column as Welcome. Sections are separated by space and a rule,
+   never a card — the design system groups with spacing, not boxes.
+   --------------------------------------------------------------------------- */
+
+.onboarding {
+  padding: var(--space-7) var(--page-x) var(--space-7);
+}
+
+.onboarding-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.onboarding-head {
+  margin-bottom: var(--space-7);
+}
+
+.onboarding-title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+}
+
+.onboarding-lede {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 36rem;
+}
+
+.onboarding-section {
+  padding-top: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.onboarding-h {
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+}
+
+.onboarding-help {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-secondary);
+  margin: 0 0 var(--space-5);
+  max-width: 38rem;
+}
+
+.onboarding-textarea {
+  min-height: 84px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 24px;
+}
+
+.onboarding-empty {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-4);
+}
+
+.goal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.goal-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.goal-row .field-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.goal-remove {
+  white-space: nowrap;
+}
+
+.defs {
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.defs > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.defs dt {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.defs dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-secondary);
+}
+
+.onboarding-error {
+  border-left: 2px solid var(--ink-muted);
+  padding-left: var(--space-4);
+  margin-bottom: var(--space-5);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.onboarding-error p {
+  margin: 0;
+}
+
+.onboarding-error ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--ink-secondary);
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.onboarding-status {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 640px) {
+  .onboarding-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .defs > div {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .onboarding-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

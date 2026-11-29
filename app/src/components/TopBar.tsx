@@ -2,7 +2,7 @@
 import { ThemeSwitch } from './ThemeSwitch';
 import { Brand } from './Brand';
 
-export type NavItem = 'dashboard' | 'compare';
+export type NavItem = 'dashboard' | 'compare' | 'onboarding';
 
 /**
  * The wordmark leaves the app for the marketing site, the way a logo
@@ -26,6 +26,11 @@ export function TopBar({ current }: { current: NavItem | null }) {
         </a>
         <a className="nav-link" href="#compare" aria-current={current === 'compare' ? 'page' : undefined}>
           Compare
+        </a>
+        {/* D52c: the goal list has to be editable later. A list you can only
+            set once would be worse than no list. */}
+        <a className="nav-link" href="#onboarding" aria-current={current === 'onboarding' ? 'page' : undefined}>
+          Setup
         </a>
       </nav>
       <ThemeSwitch />

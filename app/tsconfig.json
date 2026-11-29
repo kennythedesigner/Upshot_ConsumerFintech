@@ -16,7 +16,13 @@
     "skipLibCheck": true,
     "noEmit": true,
     "paths": {
-      "@engine": ["../src/engine/index.ts"]
+      "@engine": ["../src/engine/index.ts"],
+      "@data": ["../src/data/index.ts"],
+      // ../src/data type-imports SupabaseClient. Without this it resolves to
+      // the ROOT node_modules copy while this app's client comes from app/'s,
+      // and the two identical types are not assignable to each other. Runtime
+      // is unaffected: the data layer's import is type-only.
+      "@supabase/supabase-js": ["./node_modules/@supabase/supabase-js"]
     }
   },
   "include": ["src", "vite.config.ts"]
